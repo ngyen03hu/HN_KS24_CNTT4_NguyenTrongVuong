@@ -1,0 +1,89 @@
+
+DROP DATABASE IF EXISTS StudentDB;
+CREATE DATABASE StudentDB;
+USE StudentDB;
+
+-- 1. Bảng khóa 
+CREATE TABLE Department (
+    DeptID CHAR(5) PRIMARY KEY,
+    DeptName VARCHAR(50) NOT NULL
+);
+
+
+-- 2. Bảng sinh viên 
+CREATE TABLE Student (
+    StudentID CHAR(6) PRIMARY KEY,
+    FullName VARCHAR(50) NOT NULL,
+    Gender VARCHAR(10),
+    BirthDate DATE,
+    DeptID CHAR(5),
+    CONSTRAINT fk_student_department
+        FOREIGN KEY (DeptID)
+        REFERENCES Department(DeptID)
+);
+
+-- 3. Bảng môn học 
+CREATE TABLE Course (
+    CourseID CHAR(6) PRIMARY KEY,
+    CourseName VARCHAR(50) NOT NULL,
+    Credits INT NOT NULL
+);
+
+-- 4. Bảng đăng ký 
+CREATE TABLE Enrollment (
+    StudentID CHAR(6),
+    CourseID CHAR(6),
+    Score FLOAT CHECK (Score BETWEEN 0 AND 10),
+    PRIMARY KEY (StudentID, CourseID),
+    CONSTRAINT fk_enroll_student
+        FOREIGN KEY (StudentID)
+        REFERENCES Student(StudentID)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_enroll_course
+        FOREIGN KEY (CourseID)
+        REFERENCES Course(CourseID)
+        ON DELETE CASCADE
+);
+
+-- INSERT DỮ LIỆU BẢNG DEPARTMENT
+INSERT INTO Department VALUES
+('IT',  'Information Technology'),
+('BA',  'Business Administration'),
+('ACC', 'Accounting');
+
+-- INSERT DỮ LIỆU BẢNG STUDENT
+INSERT INTO Student VALUES
+('S00001','Nguyen An','Male','2003-05-10','IT'),
+('S00002','Tran Binh','Male','2003-06-15','IT'),
+('S00003','Le Hoa','Female','2003-08-20','BA'),
+('S00004','Pham Minh','Male','2002-12-12','ACC'),
+('S00005','Vo Lan','Female','2003-03-01','IT'),
+('S00006','Do Hung','Male','2002-11-11','BA'),
+('S00007','Nguyen Mai','Female','2003-07-07','ACC'),
+('S00008','Tran Phuc','Male','2003-09-09','IT');
+
+-- INSERT DỮ LIỆU BẢNG COURSE
+INSERT INTO Course VALUES
+('C00001','Database Systems',3),
+('C00002','C Programming',3),
+('C00003','Microeconomics',2),
+('C00004','Financial Accounting',3);
+
+-- INSERT DỮ LIỆU BẢNG ENROLLMENT
+INSERT INTO Enrollment VALUES
+('S00001','C00001',8.5),
+('S00001','C00002',7.0),
+('S00002','C00001',6.5),
+('S00003','C00003',7.5),
+('S00004','C00004',8.0),
+('S00005','C00001',9.0),
+('S00006','C00003',6.0),
+('S00007','C00004',7.0),
+('S00008','C00001',5.5),
+('S00008','C00002',6.5);
+
+-- Kiểm tra dữ liệu 
+SELECT * FROM Department;
+SELECT * FROM Student;
+SELECT * FROM Course;
+SELECT * FROM Enrollment;
